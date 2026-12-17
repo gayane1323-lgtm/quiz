@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кибербезопасность: не попадись мошенникам — викторина</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "PT Sans", Arial, sans-serif;
+    background: #eef3f8;
+    color: #16324f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+    min-height: 100%;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 840px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 26px; line-height: 1.2; }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    max-width: 840px;
+    width: 100%;
+    box-shadow: 0 6px 24px rgba(22, 50, 79, 0.10);
+  }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 17px;
+    color: #4a6479;
+    margin-bottom: 10px;
+  }
+  .topline b { color: #16324f; }
+  .bar {
+    height: 8px;
+    background: #dbe6f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+  .bar i { display: block; height: 100%; background: #0e7490; border-radius: 4px; transition: width .3s; }
+  .q {
+    font-size: 26px;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.35;
+    padding: 18px 20px;
+    min-height: 62px;
+    margin-bottom: 14px;
+    border: 2px solid #cfdcea;
+    border-radius: 12px;
+    background: #fff;
+    color: #16324f;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled) { border-color: #0e7490; background: #f0fafd; }
+  .opt:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px; }
+  .opt:disabled { cursor: default; }
+  .opt.correct { border-color: #15803d; background: #e7f6ec; color: #14532d; font-weight: 700; }
+  .opt.wrong   { border-color: #b91c1c; background: #fdecec; color: #7f1d1d; }
+  #verdict { font-size: 24px; font-weight: 700; margin: 8px 0 10px; display: none; }
+  #verdict.good { color: #15803d; }
+  #verdict.bad  { color: #b91c1c; }
+  #expl {
+    font-size: 19px;
+    line-height: 1.45;
+    background: #f0f6fb;
+    border-left: 4px solid #0e7490;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    display: none;
+  }
+  #next {
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 40px;
+    min-height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #0e7490;
+    color: #fff;
+    cursor: pointer;
+    display: none;
+    transition: background .15s;
+  }
+  #next:hover { background: #0c6379; }
+  #next:focus-visible { outline: 3px solid #16324f; outline-offset: 2px; }
+  #result { display: none; text-align: center; }
+  #result .big {
+    font-size: 44px;
+    font-weight: 700;
+    color: #0e7490;
+    margin: 10px 0 6px;
+  }
+  #result .comment { font-size: 20px; line-height: 1.4; margin-bottom: 26px; }
+  #restart {
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 40px;
+    min-height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #0e7490;
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  #restart:hover { background: #0c6379; }
+  #restart:focus-visible { outline: 3px solid #16324f; outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .card { padding: 22px 18px; }
+    header h1 { font-size: 20px; }
+    .q { font-size: 22px; }
+    .opt { font-size: 18px; padding: 14px 16px; min-height: 56px; }
+    #next, #restart { padding: 14px 30px; min-height: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar i { transition: none; }
+    .opt, #next, #restart { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+      <path d="M26 4 45 11v13c0 12-8.2 20.6-19 24C15.2 44.6 7 36 7 24V11z" fill="#0e7490"/>
+      <path d="M23.6 32.5 17 25.9l3.2-3.2 3.4 3.4 8.2-8.2 3.2 3.2z" fill="#fff"/>
+    </svg>
+    <h1>Кибербезопасность: не попадись мошенникам</h1>
+  </header>
+
+  <main class="card">
+    <section id="quiz">
+      <div class="topline">
+        <span>Вопрос <b id="q-num">1</b> из <b id="q-total">10</b></span>
+        <span>Счёт: <b id="score">0</b></span>
+      </div>
+      <div class="bar"><i id="bar" style="width:0%"></i></div>
+      <p class="q" id="q-text"></p>
+      <div id="opts"></div>
+      <p id="verdict"></p>
+      <p id="expl"></p>
+      <button id="next" type="button">Дальше</button>
+    </section>
+
+    <section id="result">
+      <p style="font-size:20px;">Ваш результат</p>
+      <p class="big" id="res-score"></p>
+      <p class="comment" id="res-comment"></p>
+      <button id="restart" type="button">Начать заново</button>
+    </section>
+  </main>
+
+<script>
+/* ===== СОДЕРЖАНИЕ: вопросы можно менять здесь =====
+   Каждый вопрос — строка в списке QUESTIONS:
+     q       — текст вопроса,
+     options — варианты ответа (можно 3 или 4),
+     correct — номер верного варианта (считается с 1),
+     why     — объяснение в одну-две фразы.
+   Меняйте только этот список — остальной код трогать не нужно. */
+
+const QUESTIONS = [
+  {
+    q: "Мошенник звонит и представляется сотрудником банка: «С вашей карты пытаются списать деньги! Срочно назовите код из СМС, чтобы отменить операцию». Как поступить?",
+    options: [
+      "Назвать код: сотрудники банка могут его спрашивать для безопасности",
+      "Никогда не сообщать коды из СМС, повесить трубку и перезвонить в банк по номеру с официального сайта или с оборота карты",
+      "Продиктовать номер карты, но не код",
+      "Перезвонить по номеру, с которого только что звонили мошенники"
+    ],
+    correct: 2,
+    why: "Сотрудники банка никогда не спрашивают коды из СМС и пароли. Настоящий номер банка стоит найти самому и перезвонить по нему."
+  },
+  {
+    q: "Какое письмо, скорее всего, фишинговое?",
+    options: [
+      "Письмо от банка о поступлении денег, в котором нет ни одной ссылки",
+      "Письмо «Ваш аккаунт заблокируют через час! Войдите по ссылке и введите пароль»",
+      "Новостная рассылка, на которую вы сами подписывались",
+      "Письмо от учителя с домашним заданием"
+    ],
+    correct: 2,
+    why: "Фишинг — попытка выманить пароли и данные. Срочность и требование ввести пароль по ссылке — главный признак. Сайт лучше открывать самому через закладку или приложение."
+  },
+  {
+    q: "Вам пишет друг с нового номера: «Привет! Мой телефон сломался, это мой новый номер. Скинь 2000 рублей, срочно нужно». Что делать?",
+    options: [
+      "Сразу перевести деньги — это же друг",
+      "Позвонить другу по его обычному номеру и уточнить, правда ли это он",
+      "Перевести, но не всю сумму",
+      "Попросить прислать номер карты и перевести на него"
+    ],
+    correct: 2,
+    why: "Аккаунты и номера подделывают. Проверяйте по привычному каналу связи или задайте вопрос, ответ на который знает только этот человек."
+  },
+  {
+    q: "В интернете появилось видео, где известный человек приглашает «удвоить деньги» за вложение. Как проверить, не дипфейк ли это?",
+    options: [
+      "Если видно лицо и голос известного человека — значит, всё правда",
+      "Поискать новость на официальных сайтах и проверить, говорил ли человек это в своих настоящих публикациях",
+      "Посчитать количество лайков под видео",
+      "Написать автору в комментариях и спросить у него"
+    ],
+    correct: 2,
+    why: "Дипфейк подделывает лицо и голос, поэтому внешность — не доказательство. Проверяйте информацию по официальным источникам."
+  },
+  {
+    q: "Какой признак выдаёт дипфейк-видео?",
+    options: [
+      "Губы не совпадают со звуком, мимика неестественная, моргание странное",
+      "В видео показывают известного человека",
+      "Видео цветное и хорошо освещено",
+      "Видео короче одной минуты"
+    ],
+    correct: 1,
+    why: "У дипфейков часто «плывёт» картинка: губы не попадают в ритм речи, края лица и тени выглядят неестественно."
+  },
+  {
+    q: "Вам сообщают: «Поздравляем! Вы выиграли телефон! Но сначала переведите небольшую комиссию за доставку». Что это?",
+    options: [
+      "Настоящий розыгрыш — комиссия ведь маленькая",
+      "Классическая схема мошенников: несуществующий приз с несуществующей комиссией",
+      "Обычная реклама магазина",
+      "Ошибка отправителя"
+    ],
+    correct: 2,
+    why: "Настоящие розыгрыши не просят платить за «доставку приза». Запрос любой платы за выигрыш — признак мошенничества."
+  },
+  {
+    q: "Какой пароль самый надёжный?",
+    options: [
+      "qwerty123 — его никто не догадается",
+      "Дата моего рождения",
+      "Длинная фраза из нескольких слов, уникальная для каждого аккаунта",
+      "Один и тот же простой пароль для всех сайтов — так проще запомнить"
+    ],
+    correct: 3,
+    why: "Одинаковые пароли опасны: узнав пароль от одного сайта, мошенники попробуют его на всех остальных. Надёжный пароль — длинный и уникальный."
+  },
+  {
+    q: "Что такое двухфакторная аутентификация?",
+    options: [
+      "Вход требует два раза ввести один и тот же пароль",
+      "Вход требует пароль, а затем подтверждение вторым способом — например, кодом из приложения",
+      "Вход возможен только с компьютера",
+      "Пароль вводят два разных человека"
+    ],
+    correct: 2,
+    why: "Даже если пароль украдут, без второго «фактора» — кода или отпечатка пальца — войти в аккаунт не получится."
+  },
+  {
+    q: "Вы подключились к открытому Wi-Fi в кафе. Какие действия безопасны?",
+    options: [
+      "Войти в банковское приложение и оплатить покупку",
+      "Посмотреть расписание и новости, но не входить в банковские приложения и не вводить пароли",
+      "Отправить свои пароли другу — открытые сети безопасны",
+      "Оформить перевод денег, чтобы не тратить мобильный интернет"
+    ],
+    correct: 2,
+    why: "В открытой сети данные может перехватить злоумышленник. Пароли и платежи лучше вводить через мобильный интернет."
+  },
+  {
+    q: "Вы перевели деньги мошенникам. Что нужно сделать в первую очередь?",
+    options: [
+      "Написать мошеннику, что вы всё поняли, и попросить вернуть деньги",
+      "Подождать — вдруг деньги вернутся сами",
+      "Позвонить в банк, попросить заблокировать перевод и карту, сохранить чеки и скриншоты, затем написать заявление в полицию",
+      "Удалить переписку, чтобы не расстраиваться"
+    ],
+    correct: 3,
+    why: "Чем быстрее банк узнает о случившемся, тем выше шанс остановить перевод. Переписка и скриншоты — доказательства, их нужно сохранить."
+  }
+];
+
+/* ===== Дальше начинается код — менять его не требуется ===== */
+
+const qNum = document.getElementById("q-num");
+const qTotal = document.getElementById("q-total");
+const scoreEl = document.getElementById("score");
+const bar = document.getElementById("bar");
+const qText = document.getElementById("q-text");
+const optsBox = document.getElementById("opts");
+const verdict = document.getElementById("verdict");
+const expl = document.getElementById("expl");
+const nextBtn = document.getElementById("next");
+const quizBox = document.getElementById("quiz");
+const resultBox = document.getElementById("result");
+const resScore = document.getElementById("res-score");
+const resComment = document.getElementById("res-comment");
+const restartBtn = document.getElementById("restart");
+
+let order = 0;      // номер текущего вопроса (с 0)
+let score = 0;
+let answered = false;
+let cur = null;     // текущий вопрос с перемешанными вариантами
+
+function shuffleQ(item) {
+  const idx = item.options.map(function (_, i) { return i; });
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+  }
+  return {
+    q: item.q,
+    opts: idx.map(function (i) { return item.options[i]; }),
+    correct: idx.indexOf(item.correct - 1) + 1, // новый номер верного (с 1)
+    why: item.why
+  };
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[order];
+  cur = shuffleQ(item);
+  answered = false;
+
+  qNum.textContent = order + 1;
+  qTotal.textContent = QUESTIONS.length;
+  scoreEl.textContent = score;
+  bar.style.width = Math.round(order / QUESTIONS.length * 100) + "%";
+
+  qText.textContent = cur.q;
+  optsBox.textContent = "";
+  for (let i = 0; i < cur.opts.length; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = cur.opts[i];
+    b.dataset.correct = (i + 1 === cur.correct) ? "1" : "0";
+    b.addEventListener("click", onAnswer);
+    optsBox.appendChild(b);
+  }
+  verdict.style.display = "none";
+  verdict.textContent = "";
+  expl.style.display = "none";
+  expl.textContent = "";
+  nextBtn.style.display = "none";
+}
+
+function onAnswer(e) {
+  if (answered) return;
+  answered = true;
+  const chosen = e.currentTarget;
+  const isRight = chosen.dataset.correct === "1";
+
+  const buttons = optsBox.querySelectorAll(".opt");
+  buttons.forEach(function (b) {
+    b.disabled = true;
+    if (b.dataset.correct === "1") b.classList.add("correct");
+    else if (b === chosen) b.classList.add("wrong");
+  });
+
+  if (isRight) {
+    score++;
+    scoreEl.textContent = score;
+    verdict.textContent = "Верно!";
+    verdict.className = "good";
+  } else {
+    verdict.textContent = "Неверно";
+    verdict.className = "bad";
+  }
+  verdict.style.display = "block";
+
+  expl.textContent = cur.why;
+  expl.style.display = "block";
+
+  bar.style.width = Math.round((order + 1) / QUESTIONS.length * 100) + "%";
+
+  nextBtn.textContent = (order === QUESTIONS.length - 1) ? "Показать результат" : "Дальше";
+  nextBtn.style.display = "inline-block";
+  nextBtn.focus();
+}
+
+function onNext() {
+  if (order === QUESTIONS.length - 1) {
+    showResult();
+  } else {
+    order++;
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  quizBox.style.display = "none";
+  resultBox.style.display = "block";
+  resScore.textContent = "Верно " + score + " из " + QUESTIONS.length;
+  let c;
+  if (score >= 9) c = "Отлично! Вас трудно обмануть.";
+  else if (score >= 7) c = "Хороший результат! Ещё раз посмотрите вопросы, где ошиблись.";
+  else if (score >= 4) c = "Неплохо, но правила безопасности стоит повторить.";
+  else c = "Стоит пройти заново — эти правила могут сберечь ваши деньги и аккаунты.";
+  resComment.textContent = c;
+}
+
+function onRestart() {
+  order = 0;
+  score = 0;
+  resultBox.style.display = "none";
+  quizBox.style.display = "block";
+  renderQuestion();
+}
+
+nextBtn.addEventListener("click", onNext);
+restartBtn.addEventListener("click", onRestart);
+renderQuestion();
+</script>
+</body>
+</html>
